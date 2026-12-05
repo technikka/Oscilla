@@ -1,14 +1,27 @@
 package com.oscilla.simulation;
 
+import java.util.Arrays;
 import java.util.Random;
 
 public class Synaptic implements CellularAutomaton {
 
     private int[][] grid;
+    private final int[][] initialGrid;
+
+    private int[][] copyGrid(int[][] source) {
+        int[][] copy = new int[source.length][];
+
+        for (int i = 0; i < source.length; i++) {
+            copy[i] = Arrays.copyOf(source[i], source[i].length);
+        }
+
+        return copy;
+    }
 
     public Synaptic() {
         Random rand = new Random();
         initializeGrid(rand);
+        initialGrid = copyGrid(grid);
     }
 
     private void initializeGrid(Random rand) {
@@ -25,6 +38,10 @@ public class Synaptic implements CellularAutomaton {
     @Override
     public int[][] getGrid() {
         return grid;
+    }
+
+    public void restoreGrid() {
+        grid = copyGrid(initialGrid);
     }
 
     @Override

@@ -20,6 +20,12 @@ public class SynapticController {
         return synapticService.getGrid();
     }
 
+    @PostMapping("/reset")
+    public int[][] resetGrid() {
+        synapticService.restoreGrid();
+        return synapticService.getGrid();
+    }
+
     @PostMapping("/step")
     public int[][] step() {
         synapticService.step();

@@ -13,6 +13,10 @@ public class SynapticService {
         return synaptic.getGrid();
     }
 
+    public void restoreGrid() {
+        synaptic.restoreGrid();
+    }
+
     public void step() {
         synaptic.step();
     }

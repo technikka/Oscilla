@@ -2,6 +2,8 @@ const canvas = document.getElementById('synapticCanvas');
 const ctx = canvas.getContext('2d');
 const stepButton = document.getElementById('step-control');
 const playButton = document.getElementById('play-control');
+const resetButton = document.getElementById('reset-control');
+
 
 let stepping = false;
 let animationInterval = null;
@@ -20,6 +22,14 @@ playButton.addEventListener('click', () => {
         playButton.textContent = 'Play';
     }
 });
+
+resetButton.addEventListener('click', resetGrid);
+
+async function resetGrid() {
+    const response = await fetch('/reset', { method: 'POST' });
+    const grid = await response.json();
+    drawGrid(grid);
+}
 
 async function stepGrid() {
     if (stepping) return;
