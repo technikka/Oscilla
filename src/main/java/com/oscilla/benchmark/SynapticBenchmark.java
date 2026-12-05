@@ -2,9 +2,17 @@ package com.oscilla.benchmark;
 
 import com.oscilla.simulation.Synaptic;
 
+import java.util.Arrays;
+
 public class SynapticBenchmark {
 
     public static void main(String[] args) {
+
+        Synaptic synapticWarmUp = new Synaptic();
+        for (int i = 0; i < 1000; ++i) {
+            synapticWarmUp.step();
+        }
+
         Synaptic synaptic = new Synaptic();
 
         long startTime = System.nanoTime();
