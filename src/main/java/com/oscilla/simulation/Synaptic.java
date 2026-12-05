@@ -27,11 +27,8 @@ public class Synaptic implements CellularAutomaton {
         return grid;
     }
 
-    @Override
-    public void step() {
-        int[][] nextGrid = new int[grid.length][grid[0].length];
-
-        for (int row = 0; row < grid.length; row++) {
+    private void computeNextRows(int startRow, int endRow, int[][] nextGrid) {
+        for (int row = startRow; row < endRow; row++) {
             for (int col = 0; col < grid[row].length; col++) {
                 int state = grid[row][col];
 
@@ -76,6 +73,40 @@ public class Synaptic implements CellularAutomaton {
                     nextGrid[row][col] = 0;
                 }
             }
+        }
+
+    }
+
+    private Thread createThread(int startRow, int endRow, int[][] nextGrid) {
+        Runnable task = new Runnable() {
+            @Override
+            public void run() {
+                computeNextRows(startRow, endRow, nextGrid);
+            }
+        };
+
+        Thread thread = new Thread(task);
+        return thread;
+    }
+
+    @Override
+    public void step() {
+        int[][] nextGrid = new int[grid.length][grid[0].length];
+
+        int midPoint = grid.length / 2;
+
+        Thread threadA = createThread(0, midPoint, nextGrid);
+        Thread threadB = createThread(midPoint, grid.length, nextGrid);
+
+        threadA.start();
+        threadB.start();
+
+        try {
+            threadA.join();
+            threadB.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return;
         }
 
         grid = nextGrid;

@@ -44,6 +44,7 @@ async function getGrid() {
 function drawGrid(grid) {
     const cellSize = canvas.width / grid[0].length;
 
+    // 0ff, Firing, Refactory
     const colors = ['#111827', '#45dfff', '#a66aff'];
 
     for (let row = 0; row < grid.length; row++) {
