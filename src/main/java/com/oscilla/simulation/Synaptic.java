@@ -5,8 +5,25 @@ import java.util.Random;
 
 public class Synaptic implements CellularAutomaton {
 
+    private final Random rand = new Random();
     private int[][] grid;
-    private final int[][] initialGrid;
+    private int[][] initialGrid;
+
+    public Synaptic() {
+        initializeGrid();
+        initialGrid = copyGrid(grid);
+    }
+
+    private void initializeGrid() {
+        grid = new int[50][50];
+
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[row].length; col++) {
+                int state = rand.nextDouble() < 0.15 ? 1 : 0;
+                grid[row][col] = state;
+            }
+        }
+    }
 
     private int[][] copyGrid(int[][] source) {
         int[][] copy = new int[source.length][];
@@ -18,21 +35,9 @@ public class Synaptic implements CellularAutomaton {
         return copy;
     }
 
-    public Synaptic() {
-        Random rand = new Random();
-        initializeGrid(rand);
+    public void newGrid() {
+        initializeGrid();
         initialGrid = copyGrid(grid);
-    }
-
-    private void initializeGrid(Random rand) {
-        grid = new int[50][50];
-
-        for (int row = 0; row < grid.length; row++) {
-            for (int col = 0; col < grid[row].length; col++) {
-                int state = rand.nextDouble() < 0.15 ? 1 : 0;
-                grid[row][col] = state;
-            }
-        }
     }
 
     @Override

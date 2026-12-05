@@ -3,6 +3,7 @@ const ctx = canvas.getContext('2d');
 const stepButton = document.getElementById('step-control');
 const playButton = document.getElementById('play-control');
 const resetButton = document.getElementById('reset-control');
+const newButton = document.getElementById('new-control');
 
 
 let stepping = false;
@@ -25,8 +26,16 @@ playButton.addEventListener('click', () => {
 
 resetButton.addEventListener('click', resetGrid);
 
+newButton.addEventListener('click', newGrid);
+
 async function resetGrid() {
     const response = await fetch('/reset', { method: 'POST' });
+    const grid = await response.json();
+    drawGrid(grid);
+}
+
+async function newGrid() {
+    const response = await fetch('/new', { method: 'POST' });
     const grid = await response.json();
     drawGrid(grid);
 }

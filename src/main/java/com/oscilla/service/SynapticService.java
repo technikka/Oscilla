@@ -20,4 +20,8 @@ public class SynapticService {
     public void step() {
         synaptic.step();
     }
+
+    public void newGrid() {
+        synaptic.newGrid();
+    }
 }
