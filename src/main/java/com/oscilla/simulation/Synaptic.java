@@ -1,14 +1,23 @@
 package com.oscilla.simulation;
 
 import java.util.Random;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class Synaptic implements CellularAutomaton {
 
     private int[][] grid;
+    // Persistent thread pool whose workers are reused across generations.
+    private final ExecutorService executor;
 
     public Synaptic() {
         Random rand = new Random();
         initializeGrid(rand);
+
+        // creates a thread pool with two worker threads
+        executor = Executors.newFixedThreadPool(2);
     }
 
     private void initializeGrid(Random rand) {
@@ -77,7 +86,8 @@ public class Synaptic implements CellularAutomaton {
 
     }
 
-    private Thread createThread(int startRow, int endRow, int[][] nextGrid) {
+    // Future<?> is what is returned by ExecutorService.submit()
+    private Future<?>  submitTask(int startRow, int endRow, int[][] nextGrid) {
         Runnable task = new Runnable() {
             @Override
             public void run() {
@@ -85,31 +95,44 @@ public class Synaptic implements CellularAutomaton {
             }
         };
 
-        Thread thread = new Thread(task);
-        return thread;
+        /* Schedules the Runnable for execution by an available
+         worker thread and returns a Future representing the task. */
+        return executor.submit(task);
     }
 
     @Override
-    public void step() {
+    /* "Synchronized" prevent concurrent callers from computing overlapping generations.
+       Worker tasks within a generation can still execute in parallel. */
+    public synchronized void  step() {
         int[][] nextGrid = new int[grid.length][grid[0].length];
 
         int midPoint = grid.length / 2;
 
-        Thread threadA = createThread(0, midPoint, nextGrid);
-        Thread threadB = createThread(midPoint, grid.length, nextGrid);
-
-        threadA.start();
-        threadB.start();
+        // Future<?> is like receipt of submitted task, it gives us isDone(), get(), cancel(), etc.
+        // Submit both tasks before waiting so they can execute concurrently.
+        Future<?> taskA = submitTask(0, midPoint, nextGrid);
+        Future<?> taskB = submitTask(midPoint, grid.length, nextGrid);
 
         try {
-            threadA.join();
-            threadB.join();
+            /* Blocks the calling thread until each task completes.
+               Runnable has no return value, so Future.get() returns null.
+               Unlike join(), get() does not require the worker thread to terminate. */
+            taskA.get();
+            taskB.get();
         } catch (InterruptedException e) {
+            // The calling thread was interrupted while waiting.
             Thread.currentThread().interrupt();
             return;
+        } catch (ExecutionException e) {
+            // An exception occurred during execution of a worker task.
+            throw new RuntimeException("Simulation task failed", e.getCause());
         }
 
         grid = nextGrid;
+    }
+
+    public void shutdown() {
+        executor.shutdown();
     }
 
     @Override
