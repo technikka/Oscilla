@@ -13,7 +13,7 @@ public class Synaptic implements CellularAutomaton {
     private final ExecutorService executor;
 
     public Synaptic() {
-        Random rand = new Random();
+        Random rand = new Random(2485);
         initializeGrid(rand);
 
         // creates a thread pool with two worker threads
@@ -21,7 +21,7 @@ public class Synaptic implements CellularAutomaton {
     }
 
     private void initializeGrid(Random rand) {
-        grid = new int[50][50];
+        grid = new int[500][500];
 
         for (int row = 0; row < grid.length; row++) {
             for (int col = 0; col < grid[row].length; col++) {

@@ -23,6 +23,9 @@ public class SynapticBenchmark {
 
         long endTime = System.nanoTime();
 
+        synapticWarmUp.shutdown();
+        synaptic.shutdown();
+
         long duration = endTime - startTime;
         double milliseconds = duration / 1_000_000.0;
 
