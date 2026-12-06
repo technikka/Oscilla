@@ -1,20 +1,13 @@
 package com.oscilla.simulation;
 
-import java.util.Arrays;
-import java.util.Random;
-
-public class Synaptic implements CellularAutomaton {
-
-    private final Random rand = new Random();
-    private int[][] grid;
-    private int[][] initialGrid;
+public class Synaptic extends DiscreteGridAutomaton {
 
     public Synaptic() {
-        initializeGrid();
-        initialGrid = copyGrid(grid);
+        newGrid();
     }
 
-    private void initializeGrid() {
+    @Override
+    protected void initializeGrid() {
         grid = new int[50][50];
 
         for (int row = 0; row < grid.length; row++) {
@@ -23,30 +16,6 @@ public class Synaptic implements CellularAutomaton {
                 grid[row][col] = state;
             }
         }
-    }
-
-    private int[][] copyGrid(int[][] source) {
-        int[][] copy = new int[source.length][];
-
-        for (int i = 0; i < source.length; i++) {
-            copy[i] = Arrays.copyOf(source[i], source[i].length);
-        }
-
-        return copy;
-    }
-
-    public void newGrid() {
-        initializeGrid();
-        initialGrid = copyGrid(grid);
-    }
-
-    @Override
-    public int[][] getGrid() {
-        return grid;
-    }
-
-    public void restoreGrid() {
-        grid = copyGrid(initialGrid);
     }
 
     @Override
@@ -90,10 +59,10 @@ public class Synaptic implements CellularAutomaton {
                     if (neighborsFiring == 2) {
                         nextGrid[row][col] = 1;
                     }
-                    // Firing Cells become refactory
+                    // Firing Cells become refractory
                 } else if (state == 1) {
                     nextGrid[row][col] = 2;
-                    // Refactory cells become off
+                    // Refractory cells become off
                 } else {
                     nextGrid[row][col] = 0;
                 }
@@ -102,10 +71,4 @@ public class Synaptic implements CellularAutomaton {
 
         grid = nextGrid;
     }
-
-    @Override
-    public void reset() {
-        // some code
-    }
-
 }
