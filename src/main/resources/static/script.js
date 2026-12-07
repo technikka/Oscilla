@@ -21,6 +21,7 @@ playButton.addEventListener('click', () => {
         clearInterval(animationInterval);
         animationInterval = null;
         playButton.textContent = 'Play';
+        silenceAudio();
     }
 });
 
@@ -49,6 +50,9 @@ async function stepGrid() {
         const response = await fetch('/step', { method: 'POST' });
         const state = await response.json();
         drawGrid(state.grid);
+        if (animationInterval !== null) {
+            updateAmplitude(state.observations.transitionDensity);
+        }
     } finally {
         stepping = false;
     }
