@@ -1,5 +1,7 @@
 package com.oscilla.controller;
 
+import com.oscilla.dto.Observations;
+import com.oscilla.dto.SimulationState;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,25 +18,25 @@ public class SynapticController {
     }
 
     @GetMapping("/grid")
-    public int[][] getGrid() {
-        return synapticService.getGrid();
+    public SimulationState getGrid() {
+        return synapticService.getSimulationState();
     }
 
     @PostMapping("/step")
-    public int[][] step() {
+    public SimulationState step() {
         synapticService.step();
-        return synapticService.getGrid();
+        return synapticService.getSimulationState();
     }
 
     @PostMapping("/reset")
-    public int[][] resetGrid() {
+    public SimulationState resetGrid() {
         synapticService.restoreGrid();
-        return synapticService.getGrid();
+        return synapticService.getSimulationState();
     }
 
     @PostMapping("/new")
-    public int[][] newGrid() {
+    public SimulationState newGrid() {
         synapticService.newGrid();
-        return synapticService.getGrid();
+        return synapticService.getSimulationState();
     }
 }

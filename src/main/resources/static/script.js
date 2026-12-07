@@ -30,14 +30,14 @@ newButton.addEventListener('click', newGrid);
 
 async function resetGrid() {
     const response = await fetch('/reset', { method: 'POST' });
-    const grid = await response.json();
-    drawGrid(grid);
+    const state = await response.json();
+    drawGrid(state.grid);
 }
 
 async function newGrid() {
     const response = await fetch('/new', { method: 'POST' });
-    const grid = await response.json();
-    drawGrid(grid);
+    const state = await response.json();
+    drawGrid(state.grid);
 }
 
 async function stepGrid() {
@@ -47,8 +47,8 @@ async function stepGrid() {
 
     try {
         const response = await fetch('/step', { method: 'POST' });
-        const grid = await response.json();
-        drawGrid(grid);
+        const state = await response.json();
+        drawGrid(state.grid);
     } finally {
         stepping = false;
     }
@@ -56,8 +56,8 @@ async function stepGrid() {
 
 async function getGrid() {
     const response = await fetch('/grid');
-    const grid = await response.json();
-    drawGrid(grid);
+    const state = await response.json();
+    drawGrid(state.grid);
 }
 
 function drawGrid(grid) {
