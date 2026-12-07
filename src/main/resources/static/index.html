@@ -16,6 +16,7 @@
 
     <main>
         <h2>Experiment 01: Synaptic</h2>
+
         <canvas id="synapticCanvas" width="600" height="600"></canvas>
 
         <div class="controls">
@@ -40,6 +41,12 @@
                     <span id="sound-label">Enable Sound</span>
                 </button>
             </div>
+        </section>
+
+        <section class="export-controls">
+            <span>Export:</span>
+            <button onclick="exportInitialGrid()">Initial</button>
+            <button onclick="exportCurrentGrid()">Current</button>
         </section>
     </main>
 

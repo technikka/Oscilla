@@ -18,6 +18,10 @@ public class SynapticService {
         return synaptic.getGrid();
     }
 
+    public int[][] getInitialGrid() {
+        return synaptic.getInitialGrid();
+    }
+
     public void restoreGrid() {
         synaptic.restoreGrid();
         transitionDensity = null;

@@ -20,6 +20,10 @@ public abstract class DiscreteGridAutomaton {
         return grid;
     }
 
+    public int[][] getInitialGrid() {
+        return initialGrid;
+    }
+
     public void restoreGrid() {
         grid = copyGrid(initialGrid);
     }

@@ -22,6 +22,11 @@ public class SynapticController {
         return synapticService.getSimulationState();
     }
 
+    @GetMapping("/grid/initial")
+    public int[][] getInitialGrid() {
+        return synapticService.getInitialGrid();
+    }
+
     @PostMapping("/step")
     public SimulationState step() {
         synapticService.step();
