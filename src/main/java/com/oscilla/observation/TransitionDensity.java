@@ -28,4 +28,8 @@ public class TransitionDensity {
         }
         return transitionCount / numCells;
     }
+
+    public static Double computeDelta(Double previousDensity, Double currentDensity) {
+        return currentDensity - previousDensity;
+    }
 }

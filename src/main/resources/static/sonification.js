@@ -9,11 +9,18 @@ let oscillator = null;
 let gainNode = null;
 const maxGain = 0.4;
 
-function updateAmplitude(transitionDensity) {
+function updateAmplitude(transitionDensityDelta) {
     if (gainNode === null) return;
 
-    gainNode.gain.value = Math.pow(transitionDensity, 2) * maxGain;
-    console.log(transitionDensity);
+    if (transitionDensityDelta === null) {
+        silenceAudio();
+        return;
+    }
+
+    gainNode.gain.value = Math.min(
+        Math.abs(transitionDensityDelta) * 5,
+        maxGain
+    );
 }
 
 async function toggleSound() {

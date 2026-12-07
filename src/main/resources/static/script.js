@@ -51,7 +51,7 @@ async function stepGrid() {
         const state = await response.json();
         drawGrid(state.grid);
         if (animationInterval !== null) {
-            updateAmplitude(state.observations.transitionDensity);
+            updateAmplitude(state.observations.transitionDensityDelta);
         }
     } finally {
         stepping = false;
