@@ -4,10 +4,15 @@ const stepButton = document.getElementById('step-control');
 const playButton = document.getElementById('play-control');
 const resetButton = document.getElementById('reset-control');
 const newButton = document.getElementById('new-control');
+const playIcon = document.getElementById('play-icon');
+const playLabel = document.getElementById('play-label');
 
+const speedButtons = document.querySelectorAll('[data-speed]');
 
 let stepping = false;
 let animationInterval = null;
+let simulationSpeed = 1;
+const baseInterval = 200;
 
 stepButton.addEventListener('click', () => {
     stepGrid();
@@ -15,12 +20,20 @@ stepButton.addEventListener('click', () => {
 
 playButton.addEventListener('click', () => {
     if (animationInterval === null) {
-        animationInterval = setInterval(stepGrid, 200);
-        playButton.textContent = 'Pause';
+        animationInterval = setInterval(
+            stepGrid, baseInterval / simulationSpeed
+        );
+
+        playLabel.textContent = 'Pause';
+        playIcon.setAttribute('d', 'M9 4v16 M15 4v16');
+
     } else {
         clearInterval(animationInterval);
         animationInterval = null;
-        playButton.textContent = 'Play';
+
+        playLabel.textContent = 'Play';
+        playIcon.setAttribute('d', 'M6 3 20 12 6 21Z');
+
         silenceAudio();
     }
 });
@@ -28,6 +41,24 @@ playButton.addEventListener('click', () => {
 resetButton.addEventListener('click', resetGrid);
 
 newButton.addEventListener('click', newGrid);
+
+speedButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        simulationSpeed = Number(button.dataset.speed);
+
+        speedButtons.forEach(option => {
+            option.setAttribute('aria-pressed', option === button);
+        });
+
+        if (animationInterval !== null) {
+            clearInterval(animationInterval);
+
+            animationInterval = setInterval(
+                stepGrid, baseInterval / simulationSpeed
+            );
+        }
+    });
+});
 
 async function resetGrid() {
     const response = await fetch('/reset', { method: 'POST' });

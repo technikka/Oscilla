@@ -1,3 +1,4 @@
+
 :root {
     --background: #090b1c;
     --surface: #11162b;
@@ -5,6 +6,8 @@
     --purple: #a66aff;
     --text: #e8eaff;
     --muted: #9da8c8;
+    --border: #30365c;
+    --lavender: #c8b8ff;
 }
 
 * {
@@ -17,35 +20,51 @@ body {
     background: var(--background);
     color: var(--text);
     font-family: 'Segoe UI', Arial, sans-serif;
-    text-align: center;
 }
 
+/* Header */
+
 header {
-    padding: 1.5rem 1rem 0.5rem;
+    padding: 1.5rem 1rem 1rem;
+    text-align: center;
 }
 
 h1 {
     margin: 0;
-    font-size: 3.5rem;
+    font-size: 3rem;
     font-weight: 300;
     letter-spacing: 0.15em;
-    color: #c8b8ff;
+    color: var(--lavender);
 }
 
 header p {
     color: var(--cyan);
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
 }
 
-main {
-    padding: 0.5rem 1rem 1.5rem;
+/* Workspace */
+
+.workspace {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+}
+
+.simulation {
+    min-width: 0;
+    text-align: center;
 }
 
 h2 {
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
+    margin: 0 0 1rem;
+    font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -54,68 +73,161 @@ h2 {
 
 canvas {
     display: block;
-    width: min(500px, 100%, 55vh);
+    width: min(600px, 100%, 65vh);
     height: auto;
     margin: 0 auto;
-    border: 1px solid #30365c;
+    border: 1px solid var(--border);
     box-shadow: 0 0 35px rgba(34, 211, 238, 0.12);
 }
 
-.controls {
+/* Control rail */
+
+.control-rail {
+    flex: 0 0 260px;
     display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 1rem;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-button {
-    padding: 0.75rem 2rem;
-    background: var(--surface);
-    color: var(--cyan);
-    border: 1px solid var(--purple);
-    border-radius: 6px;
-    font: inherit;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-}
-
-button:hover {
-    background: #1c2343;
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.35);
-}
-
-.sonification-panel {
-    width: min(500px, 100%);
-    margin: 1.5rem auto 0;
-    padding: 1rem;
-    background: var(--surface);
-    border: 1px solid #30365c;
-    border-radius: 6px;
-}
-
-.sonification-header {
+.control-section {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
-.sonification-header h3 {
+.control-section + .control-section {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.control-section h3 {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #c8b8ff;
+    color: var(--lavender);
 }
 
-#sound-control {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-    color: #c8b8ff;
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.control-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Buttons and icons */
+
+button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+button:hover:not(:disabled) {
+    background: #1c2343;
+    border-color: var(--purple);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Playback */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+}
+
+.controls button {
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.7rem 0.25rem;
+}
+
+.controls button svg {
+    width: 21px;
+    height: 21px;
+}
+
+.controls button span {
+    color: var(--muted);
+}
+
+/* Speed */
+
+.speed-control {
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
+}
+
+.speed-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.3rem;
+}
+
+.speed-options button {
+    padding: 0.45rem 0.2rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.speed-options button[aria-pressed="true"] {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: #1c2343;
+}
+
+/* Sonification */
+
+#sound-control {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.65rem;
+    color: var(--lavender);
+}
+
+#sound-control svg {
+    width: 16px;
+    height: 16px;
 }
 
 #sound-control[aria-pressed="true"] {
@@ -124,15 +236,76 @@ button:hover {
     background: #1c2343;
 }
 
-.export-controls {
+.sonification-mappings {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
-.export-controls button {
-    padding: 4px 10px;
-    font-size: 12px;
-    width: auto;
+.sonification-mappings:empty {
+    display: none;
+}
+
+/* Future observation selectors */
+
+.mapping-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.mapping-control label {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.mapping-control select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    background: var(--surface);
+    color: var(--lavender);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+/* Export */
+
+.export-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.export-controls button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+    .workspace {
+        flex-direction: column;
+        width: 100%;
+        gap: 1.5rem;
+    }
+
+    .simulation {
+        width: 100%;
+    }
+
+    .control-rail {
+        flex: none;
+        width: min(100%, 400px);
+    }
+
+    canvas {
+        width: min(100%, 600px);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
 }
