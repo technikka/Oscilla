@@ -64,12 +64,14 @@ async function resetGrid() {
     const response = await fetch('/reset', { method: 'POST' });
     const state = await response.json();
     drawGrid(state.grid);
+    updateObservations(state.observations);
 }
 
 async function newGrid() {
     const response = await fetch('/new', { method: 'POST' });
     const state = await response.json();
     drawGrid(state.grid);
+    updateObservations(state.observations);
 }
 
 async function stepGrid() {
@@ -81,6 +83,7 @@ async function stepGrid() {
         const response = await fetch('/step', { method: 'POST' });
         const state = await response.json();
         drawGrid(state.grid);
+        updateObservations(state.observations);
         if (animationInterval !== null) {
             updateAmplitude(state.observations.transitionDensityDelta);
         }
@@ -93,6 +96,7 @@ async function getGrid() {
     const response = await fetch('/grid');
     const state = await response.json();
     drawGrid(state.grid);
+    updateObservations(state.observations);
 }
 
 function drawGrid(grid) {
@@ -105,6 +109,35 @@ function drawGrid(grid) {
             ctx.fillStyle = colors[grid[row][col]];
             ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
         }
+    }
+}
+
+function updateObservations(observations) {
+    const spatial = observations?.spatialObservations;
+
+    const probability = document.getElementById('global-probability');
+    const correlations = document.getElementById('spatial-correlations');
+
+    correlations.replaceChildren();
+
+    probability.textContent = spatial
+        ? (spatial.globalFiringProbability * 100).toFixed(2) + '%'
+        : '—';
+
+    if (!spatial) return;
+
+    for (const [distance, ratio] of Object.entries(spatial.relativeFiringLikelihood)) {
+        const row = document.createElement('div');
+        row.className = 'observation-row';
+
+        const label = document.createElement('span');
+        label.textContent = `Distance ${distance}`;
+
+        const value = document.createElement('span');
+        value.textContent = ratio == null ? '—' : ratio.toFixed(2) + '×';
+
+        row.append(label, value);
+        correlations.appendChild(row);
     }
 }
 
