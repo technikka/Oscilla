@@ -2,8 +2,6 @@ package com.oscilla.benchmark;
 
 import com.oscilla.simulation.Synaptic;
 
-import java.util.Arrays;
-
 public class SynapticBenchmark {
 
     public static void main(String[] args) {
